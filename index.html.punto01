@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGROPOLI & DECARBONIKA - Propuesta Institucional</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">PROGRAMA MULTIPAÍS AGROPOLI & DECARBONIKA</div>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="container">
+            <h1>Cultivando un Futuro Sostenible</h1>
+            <p class="subtitle">Propuesta de cooperación técnico-financiera entre Capitalimprese, For Kenya ETS y el Instituto de Investigación Prof. Arioli. Presentación institucional para el Grupo Banco Mundial.</p>
+        </section>
+
+        <section id="partners" class="container">
+            <h2 class="section-title">Socios Estratégicos</h2>
+            <div class="partners-grid">
+                <div class="card">
+                    <h3>Capitalimprese</h3>
+                    <p>Coordinador técnico-industrial, promotor de concesiones gubernamentales e integrador de empresas italianas.</p>
+                </div>
+                <div class="card">
+                    <h3>For Kenya ETS</h3>
+                    <p>Entidad autorizada para recibir financiación internacional y gestora de la cooperación multilateral.</p>
+                </div>
+                <div class="card">
+                    <h3>Instituto de Investigación Arioli</h3>
+                    <p>Propietario del estándar climático Decarbonika, responsable del marco MRV y la validación técnica.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="countries" class="container">
+            <h2 class="section-title">Programa Multinacional: Proyectos Clave</h2>
+            <div class="countries-accordion">
+
+                <!-- RDC -->
+                <details class="card country-card">
+                    <summary>
+                         <div class="card-image-placeholder">
+                            <img src="https://i.imgur.com/KF8rN6n.jpg" alt="Mapa de la República Democrática del Congo">
+                        </div>
+                        <div class="summary-content">
+                            <h4>República Democrática del Congo (RDC)</h4>
+                            <p>Programa nacional de 70 Agropoli con un potencial de más de 1.000 millones de créditos de carbono.</p>
+                        </div>
+                    </summary>
+                    <div class="details-content">
+                        <h5>Visión Estratégica</h5>
+                        <p>El país con el mayor potencial agrícola sin explotar de África. El programa Agropoli está diseñado para transformar zonas rurales en sistemas agrícolas industriales integrados, con el objetivo de construir 70 Agropoli en 10 años.</p>
+                        <h5>Estructura y Costes</h5>
+                        <p>Cada Agropolo incluye un centro central y 435 aldeas satélite, gestionando 1.305.000 hectáreas. El coste real por Agropolo supera los 20-25 millones de dólares, con una estimación total de 1.4-1.7 mil millones para 70 centros.</p>
+                        <h5>Impacto y Créditos de Carbono</h5>
+                        <p>Un solo Agropolo puede generar 435.000 empleos y entre 10-15 millones de créditos de carbono en 10-12 años, sumando un potencial de más de mil millones de créditos para todo el programa.</p>
+                    </div>
+                </details>
+
+                <!-- RCA -->
+                <details class="card country-card">
+                    <summary>
+                        <div class="card-image-placeholder">
+                           <img src="https://i.imgur.com/AbStVpx.jpg" alt="Mapa de la República Centroafricana">
+                        </div>
+                        <div class="summary-content">
+                            <h4>República Centroafricana (RCA)</h4>
+                            <p>Proyecto REDD+ en 5M de hectáreas, con 73.186.000 créditos modelados.</p>
+                        </div>
+                    </summary>
+                    <div class="details-content">
+                        <p>El proyecto, sobre 5 millones de hectáreas concedidas por el gobierno, ya ha modelado 73.186.000 créditos REDD+ bajo la metodología Decarbonika. El 50% de los créditos se reparte con el gobierno, alineándose con los modelos de reparto de beneficios del Banco Mundial. Es el proyecto más avanzado y una base financiera creíble para el programa.</p>
+                    </div>
+                </details>
+
+                <!-- Georgia -->
+                <details class="card country-card">
+                    <summary>
+                        <div class="card-image-placeholder">
+                            <img src="https://i.imgur.com/1wieeM1.jpg" alt="Mapa de Georgia">
+                        </div>
+                        <div class="summary-content">
+                            <h4>Georgia (Cáucaso)</h4>
+                            <p>2 millones de hectáreas concedidas para 2 Agropoli y 200 millones de créditos.</p>
+                        </div>
+                    </summary>
+                    <div class="details-content">
+                        <p>En un país estable y con políticas ecológicas, se busca una concesión de 2 millones de hectáreas para desarrollar 2 Agropoli y un programa de agricultura de carbono. El potencial estimado es de 20 millones de créditos por año, totalizando 200 millones en 10 años, convirtiendo a Georgia en un centro regional clave.</p>
+                    </div>
+                </details>
+
+                <!-- Egipto -->
+                <details class="card country-card">
+                    <summary>
+                        <div class="card-image-placeholder">
+                            <img src="https://i.imgur.com/JWThPv0.jpg" alt="Mapa de Egipto">
+                        </div>
+                        <div class="summary-content">
+                            <h4>Egipto</h4>
+                            <p>Modelo NWFE para Agropolis del desierto (Energía-Agua-Alimentos).</p>
+                        </div>
+                    </summary>
+                    <div class="details-content">
+                        <p>Aprovechando el programa nacional NWFE (Nexo Agua-Alimentos-Energía) apoyado por el BM, se proponen Agropolis del desierto especializadas en sistemas solares, riego moderno y agricultura de carbono en tierras áridas, con un potencial de 5 a 15 créditos por hectárea/año.</p>
+                    </div>
+                </details>
+
+                <!-- Kurdistán Iraquí -->
+                <details class="card country-card">
+                    <summary>
+                        <div class="card-image-placeholder">
+                            <img src="https://i.imgur.com/WPEht50.jpg" alt="Mapa de Kurdistán Iraquí">
+                        </div>
+                        <div class="summary-content">
+                            <h4>Kurdistán Iraquí</h4>
+                            <p>Reconversión agrícola y reforestación en hasta 500.000 hectáreas.</p>
+                        </div>
+                    </summary>
+                    <div class="details-content">
+                        <p>En una región favorable para la reforestación y la agricultura de carbono, Capitalimprese puede negociar concesiones de 250.000 a 500.000 hectáreas para proyectos de agroforestería y la implementación de un Agropolo, con un potencial de 25 a 60 millones de créditos totales.</p>
+                    </div>
+                </details>
+
+                <!-- Kenia -->
+                <details class="card country-card">
+                    <summary>
+                        <div class="card-image-placeholder">
+                            <img src="https://i.imgur.com/8K6ePF1.jpg" alt="Mapa de Kenia">
+                        </div>
+                        <div class="summary-content">
+                            <h4>Kenia</h4>
+                            <p>Sede de For Kenya ETS y oportunidad para Agropoli y agricultura de carbono.</p>
+                        </div>
+                    </summary>
+                    <div class="details-content">
+                        <p>Kenia es el país de referencia para For Kenya ETS, la entidad beneficiaria de los fondos multilaterales. Su territorio variado y programas gubernamentales alineados lo hacen ideal para implementar Agropoli y proyectos de agricultura de carbono, con un potencial de 50 a 80 millones de créditos.</p>
+                    </div>
+                </details>
+
+                <!-- Qatar -->
+                <details class="card country-card">
+                    <summary>
+                        <div class="card-image-placeholder">
+                            <img src="https://i.imgur.com/yfkCgxu.jpg" alt="Mapa de Qatar">
+                        </div>
+                        <div class="summary-content">
+                            <h4>Qatar</h4>
+                            <p>Inversor principal y financiador estratégico del programa.</p>
+                        </div>
+                    </summary>
+                    <div class="details-content">
+                        <p>Qatar no es un país anfitrión de proyectos, sino un financiador climático clave. A través de su política de "Diplomacia Climática", puede actuar como inversor principal del programa junto al Banco Mundial y como comprador estratégico de los créditos de carbono generados.</p>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+
+        <section id="finance" class="container text-section">
+            <h2 class="section-title">Modelo de Financiación y Apalancamiento</h2>
+            <p>El programa se diseña como un modelo de desarrollo autosostenible. La financiación inicial del Banco Mundial y otros donantes cubre la infraestructura, mientras que los <strong>créditos de carbono generados</strong> (preventa, venta spot y como garantía ESG) aseguran la viabilidad y el retorno a largo plazo, creando una plataforma financiera sostenible.</p>
+        </section>
+        
+        <section id="profiles" class="container text-section">
+            <h2 class="section-title">Perfiles Clave del Banco Mundial</h2>
+            <p>El proyecto se alinea con las áreas de especialización de figuras clave en el Banco Mundial: <strong>Stefania Le Noci</strong> (Financiación para el desarrollo), <strong>Javier Fiz Pérez</strong> (Análisis socioeconómico) y <strong>Aigul Nizamova</strong> (Gobernanza y cumplimiento financiero), cubriendo los tres pilares de evaluación del Banco: Finanzas, Impacto Social y Cumplimiento.</p>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 AGROPOLI & DECARBONIKA. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
