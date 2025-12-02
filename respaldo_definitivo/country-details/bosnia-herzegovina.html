@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto de Desarrollo - Bosnia y Herzegovina</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #283618; 
+            --accent-color: #BC6C25;
+            --chart-color-1: #606C38; 
+            --chart-color-2: #DDA15E; 
+            --chart-color-3: #BF835F; 
+            --chart-color-4: #4F582C; 
+            --border-color-light: #e9ecef;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            line-height: 1.7;
+            background-image: url('https://i.imgur.com/0eooUNx.png');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        .detail-page-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 25px 20px;
+            background-color: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color-light);
+        }
+
+        .detail-page-container h1 {
+            color: var(--primary-color);
+            border-bottom: 4px solid var(--accent-color);
+            padding-bottom: 25px;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .section-header .icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .section-header h2 {
+            color: var(--accent-color);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .detail-page-container p,
+        .detail-page-container li {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #343a40;
+            font-weight: 400;
+        }
+
+        .chart-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .donut-chart {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--chart-color-1) 0% 25%,
+                var(--chart-color-2) 25% 50%,
+                var(--chart-color-3) 50% 75%,
+                var(--chart-color-4) 75% 100%
+            );
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .donut-chart::before {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 60%;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .legend ul { list-style: none; padding: 0; margin: 0; }
+        .legend li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .legend li span {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+
+        .timeline-section h3 {
+            color: var(--primary-color);
+            font-size: 1.4rem; font-weight: 700; margin-top: 25px; margin-bottom: 10px; }
+
+        .timeline-bar {
+            height: 25px;
+            background-color: var(--border-color-light);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .timeline-progress {
+            height: 100%;
+            border-radius: 5px;
+        }
+        .phase1 .timeline-progress { width: 15%; background: var(--chart-color-1); }
+        .phase2 .timeline-progress { width: 40%; background: var(--chart-color-2); }
+        .phase3 .timeline-progress { width: 100%; background: var(--chart-color-4); }
+        
+        .styled-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 20px;
+        }
+        .styled-list li { margin-bottom: 15px; position: relative; padding-left: 30px; }
+        .styled-list li::before { content: '\27A4'; color: var(--accent-color); font-weight: bold; position: absolute; left: 0; top: 2px; font-size: 1.1rem;}
+
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 12px 30px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            background-color: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        @media (min-width: 768px) {
+            .detail-page-container {
+                padding: 40px 50px;
+            }
+            .detail-page-container h1 { font-size: 3rem; }
+            .section-header h2 { font-size: 2rem; }
+            .chart-section {
+                flex-direction: row;
+                gap: 50px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .detail-page-container h1 { font-size: 3.5rem; }
+            .section-header h2 { font-size: 2.2rem; }
+            .detail-page-container p,
+            .detail-page-container li {
+                font-size: 1.1rem; /* Adjusted for better readability */
+            }
+            .legend li { font-size: 1.1rem; }
+            .timeline-section h3 { font-size: 1.6rem; }
+            .timeline-bar { height: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="detail-page-container">
+        <h1>Posibles Desarrollos en Bosnia y Herzegovina</h1>
+
+        <section>
+            <div class="section-header">
+                <span class="icon">🌍</span>
+                <h2>1. Contexto y oportunidades</h2>
+            </div>
+            <p>Bosnia y Herzegovina representa una zona con alto potencial de desarrollo en los sectores de energía, agricultura, silvicultura, descarbonización, infraestructura rural e integración industrial.</p>
+            <p>El país está inmerso en un proceso de alineamiento progresivo con las políticas europeas para los Balcanes Occidentales (por ejemplo, la Agenda Verde y los instrumentos de preadhesión IPA III), con la posibilidad de acceder a fondos dedicados a la transición energética, el desarrollo rural y el fortalecimiento de las capacidades administrativas.</p>
+            <p>En este contexto, una propuesta coordinada que integre energía, agricultura y descarbonización puede constituir una plataforma de desarrollo de alto impacto y fuerte visibilidad internacional.</p>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <span class="icon">🏗️</span>
+                <h2>2. La entrada de Capitalimprese en el contexto bosnio</h2>
+            </div>
+            <p>Capitalimprese puede posicionarse como promotor institucional y coordinador de un programa integrado que combina:</p>
+            <div class="chart-section">
+                <div class="donut-chart"></div>
+                <div class="legend">
+                    <ul>
+                        <li><span style="background:var(--chart-color-1)"></span>Desarrollo agrícola y rural</li>
+                        <li><span style="background:var(--chart-color-2)"></span>Soluciones energéticas innovadoras</li>
+                        <li><span style="background:var(--chart-color-3)"></span>Herramientas de descarbonización</li>
+                        <li><span style="background:var(--chart-color-4)"></span>Proyectos industriales y de infraestructura</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="margin-top: 30px;">El objetivo es proponer un modelo replicable que combine crecimiento económico, seguridad energética, valorización de los recursos locales y acceso a la financiación internacional.</p>
+        </section>
+        
+        <section>
+            <div class="section-header">
+                <span class="icon">⚛️</span>
+                <h2>3. Integración de tecnología nuclear – Terra Innovatum Global NV</h2>
+            </div>
+            <p>Como parte del componente energético, Capitalimprese puede introducir en el proyecto la tecnología de Terra Innovatum Global NV, empresa que cotiza en el Nasdaq y está especializada en el desarrollo de microreactores modulares y soluciones nucleares compactas de próxima generación.</p>
+            <p>La tecnología de microreactor modular y módulo nuclear compacto SOLO™ está diseñada para aplicaciones civiles, agrícolas e industriales y puede integrarse con redes eléctricas locales, microrredes dedicadas y distritos de producción.</p>
+            <p>Estas soluciones le permiten:</p>
+            <ul class="styled-list">
+                <li>Proporcionar energía estable y programable en zonas rurales;</li>
+                <li>abastecer de energía a los pueblos de Agropoli, a los centros de procesamiento agroalimentario y a las infraestructuras logísticas;</li>
+                <li>apoyar asentamientos industriales y actividades con mayor consumo energético;</li>
+                <li>Contribuir a la reducción de la dependencia energética y de las emisiones que alteran el clima.</li>
+            </ul>
+            <p>El uso de esta tecnología debe realizarse en pleno cumplimiento de las regulaciones locales y las normas internacionales de seguridad (OIEA).</p>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <span class="icon">🌿</span>
+                <h2>4. Desarrollo Agrícola – Programa Agropoli</h2>
+            </div>
+            <p>La aplicación del modelo Agropoli en Bosnia implica la creación de asentamientos agrícolas estructurados que integran producción, procesamiento y servicios de apoyo para las comunidades locales.</p>
+             <p>Los elementos clave del programa incluyen:</p>
+            <ul class="styled-list">
+                <li>identificación de zonas rurales prioritarias;</li>
+                <li>desarrollo de cadenas agroalimentarias locales de alto valor añadido;</li>
+                <li>construcción de infraestructuras de almacenamiento, transformación y logística;</li>
+                <li>Capacitación técnica y apoyo organizativo a comunidades rurales;</li>
+                <li>Promoción del emprendimiento local, especialmente entre jóvenes y mujeres.</li>
+            </ul>
+            <p>Las Agropoli actúan como plataformas físicas y sociales para:</p>
+            <ul class="styled-list">
+                <li>mejorar la seguridad alimentaria;</li>
+                <li>reducir la pobreza rural;</li>
+                <li>generar empleo estable;</li>
+                <li>fomentar la permanencia de poblaciones en zonas internas.</li>
+            </ul>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <span class="icon">📉</span>
+                <h2>5. Módulo de descarbonización</h2>
+            </div>
+            <p>Bosnia cuenta con grandes áreas forestales y agrícolas que pueden mejorarse mediante proyectos de cultivo de carbono, gestión forestal sostenible y restauración de ecosistemas.</p>
+            <p>Dentro del Programa de Bosnia, el Módulo de Descarbonización puede incluir:</p>
+            <ul class="styled-list">
+                <li>proyectos agrícolas destinados a aumentar las reservas de carbono del suelo;</li>
+                <li>programas de manejo forestal sustentable, con monitoreo de biomasa;</li>
+                <li>iniciativas inspiradas en los principios REDD+ adaptadas al contexto local;</li>
+                <li>definición de una línea base según la norma ISO 14064-2;</li>
+                <li>Desarrollo de un sistema MRV (Monitoreo, Reporte, Verificación) continuo.</li>
+            </ul>
+            <p>La energía estable y programable que proporcionan los microrreactores les permite soportar infraestructuras tecnológicas dedicadas a la medida y verificación, como:</p>
+             <ul class="styled-list">
+                <li>sensores ambientales permanentes;</li>
+                <li>sistemas de teledetección (LIDAR, satélites);</li>
+                <li>plataformas digitales para el procesamiento de datos;</li>
+                <li>centros locales para la gestión de información y presentación de informes de créditos de carbono.</li>
+            </ul>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <span class="icon">📊</span>
+                <h2>6. Líneas de desarrollo institucional</h2>
+            </div>
+            <p>El desarrollo del Programa de Bosnia se puede dividir en fases, con una progresión estructurada:</p>
+            <div class="timeline-section">
+                <div class="timeline">
+                    <div class="timeline-item phase1">
+                        <div class="timeline-label">Fase 1 – Análisis preliminar (~30 días)</div>
+                        <div class="timeline-bar"><div class="timeline-progress"></div></div>
+                    </div>
+                </div>
+                 <div class="timeline">
+                     <div class="timeline-item phase2">
+                        <div class="timeline-label">Fase 2 – Estructuración técnica (~60–90 días)</div>
+                        <div class="timeline-bar"><div class="timeline-progress"></div></div>
+                    </div>
+                </div>
+                 <div class="timeline">
+                     <div class="timeline-item phase3">
+                        <div class="timeline-label">Fase 3 – Implementación inicial (6-9 meses)</div>
+                        <div class="timeline-bar"><div class="timeline-progress"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top:25px;">
+                <h3>Fase 1 – Análisis preliminar:</h3>
+                <ul class="styled-list">
+                    <li>identificación de territorios adecuados para Agropoli, proyectos agrícolas y forestales;</li>
+                    <li>evaluación preliminar de sitios potenciales para microrreactores;</li>
+                    <li>Definición del alcance del proyecto con las autoridades nacionales competentes.</li>
+                </ul>
+                <h3>Fase 2 – Estructuración técnica:</h3>
+                <ul class="styled-list">
+                    <li>Diseño de Agropoli piloto en áreas seleccionadas;</li>
+                    <li>Configuración de la red energética local y de las microrredes;</li>
+                    <li>Definición de la línea base de carbono agrícola y del componente forestal;</li>
+                    <li>Análisis costo-beneficio e impactos socioeconómicos.</li>
+                </ul>
+                <h3>Fase 3 – Implementación:</h3>
+                <ul class="styled-list">
+                    <li>Lanzamiento operativo del proyecto piloto Agropoli;</li>
+                    <li>instalación de un primer microreactor (&lt;20 MW) en una zona rural seleccionada;</li>
+                    <li>activación del sistema MRV y lanzamiento de proyectos de descarbonización;</li>
+                    <li>Preparación de expedientes para fondos europeos y multilaterales.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+             <div class="section-header">
+                <span class="icon">✨</span>
+                <h2>7. Beneficios para Bosnia</h2>
+            </div>
+            <p>La implementación del Programa de Bosnia puede generar una serie de beneficios para el país, entre ellos:</p>
+            <ul class="styled-list">
+                <li>modernización de los sistemas agrícolas y de las cadenas de suministro agroalimentarias;</li>
+                <li>Introducción de soluciones energéticas avanzadas y estables;</li>
+                <li>desarrollo de infraestructura rural y servicios básicos;</li>
+                <li>atraer inversión extranjera y acceso a fondos dedicados a la transición verde;</li>
+                <li>reducción de las emisiones que alteran el clima y creación de créditos de carbono certificados;</li>
+                <li>Fortalecimiento de la cohesión social en los espacios internos;</li>
+                <li>Posicionar a Bosnia como país piloto en los Balcanes para tecnologías innovadoras y proyectos integrados.</li>
+            </ul>
+        </section>
+
+        <section>
+             <div class="section-header">
+                <span class="icon">🏢</span>
+                <h2>8. Beneficios para las empresas de capital</h2>
+            </div>
+            <p>La participación de Capitalimprese en el Programa Bosnia permite:</p>
+            <ul class="styled-list">
+                <li>afirmar un papel de liderazgo institucional y de planificación en un contexto internacional estratégico;</li>
+                <li>coordinar la integración de la tecnología energética avanzada, el desarrollo agrícola y la descarbonización;</li>
+                <li>Introducir en el proyecto la colaboración con Terra Innovatum Global NV para el componente nuclear compacto;</li>
+                <li>Estructurar propuestas coordinadas para acceder a fondos europeos e instrumentos multilaterales (incluidos programas para los Balcanes Occidentales);</li>
+                <li>Desarrollar un modelo que pueda exportarse a otros países de la región y a otros contextos interesados en soluciones similares.</li>
+            </ul>
+        </section>
+        
+        <a href="../index.html" class="back-link">Volver a la Vista General</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto REDD+ - República Centroafricana</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #283618; 
+            --accent-color: #BC6C25;
+            --chart-color-1: #606C38; 
+            --chart-color-2: #DDA15E; 
+            --chart-color-3: #BF835F; 
+            --chart-color-4: #4F582C;
+            --chart-color-5: #a98467;
+            --border-color-light: #e9ecef;
+        }
+
+        .detail-page-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 25px 20px;
+            background-color: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color-light);
+        }
+
+        .detail-page-container h1 {
+            color: var(--primary-color);
+            border-bottom: 4px solid var(--accent-color);
+            padding-bottom: 25px;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .section-header .icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .section-header h2 {
+            color: var(--accent-color);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .detail-page-container p,
+        .detail-page-container li {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #343a40;
+            font-weight: 400;
+        }
+
+        .highlight-box {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid var(--accent-color);
+            margin: 25px 0;
+        }
+        .highlight-box p { margin: 0; }
+
+        .chart-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin: 30px 0;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .donut-chart {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--chart-color-1) 0% 65.1%,
+                var(--chart-color-2) 65.1% 82%,
+                var(--chart-color-3) 82% 90.9%,
+                var(--chart-color-4) 90.9% 99.8%,
+                var(--chart-color-5) 99.8% 100%
+            );
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .donut-chart::before {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 60%;
+            background: #f8f9fa;
+            border-radius: 50%;
+        }
+        
+        .legend ul { list-style: none; padding: 0; margin: 0; }
+        .legend li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .legend li span {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+        
+        .styled-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 20px;
+        }
+        .styled-list li { margin-bottom: 15px; position: relative; padding-left: 30px; }
+        .styled-list li::before { content: '\27A4'; color: var(--accent-color); font-weight: bold; position: absolute; left: 0; top: 2px; font-size: 1.1rem;}
+
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 12px 30px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            background-color: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .sub-header {
+            font-size: 1.2rem; 
+            font-weight: 700; 
+            margin-top: 25px; 
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        @media (min-width: 768px) {
+            .detail-page-container { padding: 40px 50px; }
+            .detail-page-container h1 { font-size: 2.8rem; }
+            .section-header h2 { font-size: 2rem; }
+            .chart-section { flex-direction: row; gap: 50px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="detail-page-container">
+        <h1>Proyecto REDD+ – República Centroafricana (RCA)</h1>
+        <div class="highlight-box">
+            <p><strong>Estándar:</strong> DECARBONIKA | <strong>Volumen generado en 2023:</strong> 73.186.480 tCO₂eq</p>
+            <p><small><strong>Documentación oficial:</strong> Registro Pepitee, Certificaciones ONU/IPCC, Declaraciones gubernamentales de la RCA</small></p>
+        </div>
+
+        <section>
+            <div class="section-header">
+                <span class="icon">📝</span>
+                <h2>1. Resumen ejecutivo</h2>
+            </div>
+            <p>El Proyecto REDD+ en la República Centroafricana (RCA), desarrollado según el Estándar Decarbonika del Instituto de Investigación del Prof. Alessandro Arioli, representa hoy uno de los mayores programas de conservación forestal certificada en África Central.</p>
+            <p>Para el año 2023 el proyecto generó 73.186.480 créditos de carbono (tCO₂eq), regularmente:</p>
+            <ul class="styled-list">
+                <li>Depositado y certificado en el registro internacional PEPITEE.</li>
+                <li>Validado de acuerdo con procedimientos conformes con las reglas de la ONU y las prescripciones del IPCC.</li>
+                <li>Acompañado de una declaración oficial del Gobierno de la RCA que confirma el cumplimiento del Artículo 6 del Acuerdo de París.</li>
+                <li>Con certificación de terceros por EQA y en etapa avanzada de validación SGS.</li>
+            </ul>
+            <p>El proyecto integra conservación, gestión sostenible, empoderamiento comunitario y desarrollo socioeconómico, posicionándose como un modelo africano replicable.</p>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <span class="icon">📜</span>
+                <h2>2. Contexto regulatorio internacional</h2>
+            </div>
+            <p>El proyecto opera dentro de los principales marcos regulatorios del financiamiento climático internacional, incluyendo el Artículo 6 del Acuerdo de París – COP21 y las reglas del IPCC y las Naciones Unidas.</p>
+            <p>El Gobierno de la República Centroafricana ha reconocido formalmente que el proyecto puede generar créditos de carbono elegibles para transacciones internacionales, autorizando a Areka Research & Development KFT a gestionar científicamente el proyecto.</p>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <span class="icon">🌳</span>
+                <h2>3. El Proyecto REDD+ de la RCA</h2>
+            </div>
+            <p>Desarrollado en colaboración con el Ministerio de Medio Ambiente de la RCA y el Instituto de Investigación Prof. Alessandro Arioli, la iniciativa se centra en la conservación y gestión sostenible de la selva tropical. Sus objetivos son:</p>
+            <ul class="styled-list">
+                <li><strong>Conservación del bosque primario:</strong> Reducir la deforestación mediante mapeo, patrullajes y gobernanza local.</li>
+                <li><strong>Absorción y almacenamiento de carbono:</strong> Cálculo certificado según la metodología Decarbonika.</li>
+                <li><strong>Desarrollo de la comunidad local:</strong> Programas de ingresos alternativos, seguridad alimentaria y capacitación.</li>
+                <li><strong>Protección de la biodiversidad:</strong> Monitoreo y protección de áreas con alta densidad de vida silvestre.</li>
+                <li><strong>Reducción de las emisiones de GEI:</strong> Implementación de actividades para reducir la tala ilegal e incendios.</li>
+            </ul>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <span class="icon">⭐</span>
+                <h2>4. El Estándar Decarbonika</h2>
+            </div>
+            <p>El proyecto se desarrolló bajo el Estándar Decarbonika, una metodología propietaria que se destaca por:</p>
+            <ul class="styled-list">
+                <li><strong>Metodología MRV avanzada:</strong> Sistemas transparentes de seguimiento, presentación de informes y verificación.</li>
+                <li><strong>Cumplimiento de los requisitos de la ONU/IPCC:</strong> Todos los certificados Pepitee informan del cumplimiento.</li>
+                <li><strong>Validación de terceros:</strong> Certificación por EQA y en proceso de validación por SGS.</li>
+            </ul>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <span class="icon">📄</span>
+                <h2>5. Certificaciones Pepitee – Distribución de Créditos</h2>
+            </div>
+            <p>Los certificados Pepitee (protocolo ICCP 24-05-09-CAF-140-1) son la prueba documental de propiedad. A continuación se muestra un ejemplo de la distribución de una parte de los créditos:</p>
+            <div class="chart-section">
+                <div class="donut-chart"></div>
+                <div class="legend">
+                    <ul>
+                        <li><span style="background:var(--chart-color-1)"></span>Gobierno de la RCA (65.1%)</li>
+                        <li><span style="background:var(--chart-color-2)"></span>Granja A. Arioli (16.9%)</li>
+                        <li><span style="background:var(--chart-color-3)"></span>Remo D'Amico (8.9%)</li>
+                        <li><span style="background:var(--chart-color-4)"></span>Nizar El Atig (8.9%)</li>
+                        <li><span style="background:var(--chart-color-5)"></span>Areka Research (0.2%)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <span class="icon">📊</span>
+                <h2>6. Volumen total de créditos generados – 2023</h2>
+            </div>
+            <p>El proyecto ha generado un total de <strong>73.186.480 tCO₂eq</strong> para el año 2023. Estos créditos están validados, registrados en Pepitee, reconocidos por el Gobierno de la RCA y cumplen con el Artículo 6 de la COP21.</p>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <span class="icon">🔗</span>
+                <h2>7. Trazabilidad e integridad del crédito</h2>
+            </div>
+            <p>Gracias al registro de Pepitee, cada crédito tiene un origen certificado y cada operación cumple con las normas de la ONU, satisfaciendo los criterios de bancos internacionales, instituciones multilaterales y el Banco Mundial.</p>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <span class="icon">✨</span>
+                <h2>8. Impactos del proyecto</h2>
+            </div>
+            <h3 class="sub-header">Ambiental</h3>
+            <ul class="styled-list">
+                <li>Reducción significativa de las emisiones.</li>
+                <li>Protección de ecosistemas críticos y bosques tropicales.</li>
+                <li>Contribución a las metas 13 y 15 de los ODS.</li>
+            </ul>
+            <h3 class="sub-header">Social</h3>
+            <ul class="styled-list">
+                <li>Desarrollo comunitario rural y creación de empleo.</li>
+                <li>Formación técnica y gobernanza territorial compartida.</li>
+            </ul>
+            <h3 class="sub-header">Económico</h3>
+            <ul class="styled-list">
+                <li>Ingresos sostenibles para el estado.</li>
+                <li>Oportunidades de cooperación internacional.</li>
+                <li>Creación de un mercado voluntario regulado.</li>
+            </ul>
+        </section>
+        
+        <section>
+            <div class="section-header">
+                <span class="icon">🏛️</span>
+                <h2>9. Conclusión institucional</h2>
+            </div>
+            <p>El Proyecto REDD+ de la RCA es uno de los programas de generación de crédito forestal más importantes de África. Representa una plataforma sólida para inversores y fondos multilaterales, siendo un caso de estudio ideal para el Banco Mundial, con 73.186.480 créditos certificados ya disponibles y monitoreados.</p>
+        </section>
+
+        <a href="../index.html" class="back-link">Volver a la Vista General</a>
+    </div>
+</body>
+</html>

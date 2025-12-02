@@ -1,59 +1,68 @@
 
 # Blueprint del Proyecto: AGROPOLI & DECARBONIKA
 
-## 1. Descripción General
+## Visión General
 
-Este proyecto es una página de aterrizaje (landing page) institucional y profesional para la propuesta de cooperación técnico-financiera "AGROPOLI & DECARBONIKA". Su objetivo es presentar de manera clara, moderna y visualmente atractiva la información clave del programa a potenciales socios e inversores, como el Grupo Banco Mundial.
+Este documento sirve como la fuente única de verdad para el proyecto "AGROPOLI & DECARBONIKA". Detalla la arquitectura de la aplicación, las decisiones de diseño, las características implementadas y el plan de desarrollo continuo.
 
-## 2. Diseño, Estilo y Apariencia
+---
 
-El diseño busca transmitir profesionalismo, sostenibilidad y una visión moderna.
+## Esquema del Proyecto (Estado Actual)
 
-- **Fondo General:** Se utiliza una imagen de alta calidad (`https://i.imgur.com/0eooUNx.png`) que se mantiene fija en el fondo, cubriendo toda la pantalla para dar una sensación inmersiva.
-- **Paleta de Colores:**
-    - **Primario (Verde Oliva):** `#283618` - Usado en el footer y en los títulos de las tarjetas de país.
-    - **Fondo Secundario (Blanco Roto):** `#FEFDF6`
-    - **Acento (Terracota):** `#BC6C25` - Para destacar títulos en las tarjetas de socios y detalles internos.
-    - **Fondo de Tarjetas:** `rgba(255, 255, 255, 0.95)` para las tarjetas de socios y países.
-    - **Fondo Bloques de Texto:** `rgba(40, 54, 24, 0.92)` (Verde oscuro semitransparente) para las secciones de texto inferiores, garantizando alto contraste.
-- **Tipografía:** Se utiliza la fuente 'Poppins' de Google Fonts.
-- **Contraste de Texto:** Los títulos principales (`<h1>`) y los de las secciones (`<h2>`) tienen un efecto `text-shadow` para garantizar una legibilidad perfecta. El texto en los bloques inferiores es blanco para contrastar con su fondo oscuro.
-- **Tarjetas:** Las tarjetas tienen esquinas redondeadas (`border-radius`), un borde sutil y una sombra que se intensifica al pasar el cursor (`:hover`).
+La aplicación es un sitio web institucional estático diseñado para presentar una propuesta de cooperación técnico-financiera al Grupo Banco Mundial.
 
-## 3. Estructura y Funcionalidades
+### Estructura de Archivos
 
-La página está estructurada en secciones semánticas para una fácil navegación y comprensión.
+*   `index.html`: Página principal de bienvenida.
+*   `style.css`: Hoja de estilos principal.
+*   `main.js`: Lógica de JavaScript para interacciones (ej. carrusel).
+*   `country-details/`: Carpeta con páginas de detalles para cada país.
+*   `partner-details/`: Carpeta con páginas de detalles para cada socio.
+*   `blueprint.md`: Este mismo documento.
 
-1.  **`<header class="main-header">` - Encabezado:**
-    - Es "pegajoso" (`position: sticky`), permaneciendo visible.
-    - Contiene el logo/título del programa.
+### Estilo y Diseño
 
-2.  **`<section id="hero">` - Sección Principal:**
-    - Titular de gran impacto y subtítulo descriptivo.
+*   **Paleta de Colores:** Inspirada en la naturaleza y la tierra.
+    *   Verde Oliva Oscuro (`#283618`) como color primario.
+    *   Terracota/Cobre (`#BC6C25`) como color de acento.
+    *   Tonos para gráficos: `#606C38`, `#DDA15E`.
+    *   Fondo claro: `#FFFFFF` para el contenido principal, `#f8f9fa` para elementos secundarios.
+*   **Tipografía:** `Poppins` de Google Fonts, para una apariencia moderna y legible.
+*   **Fondo:** Una imagen de fondo fija y sutil (`https://i.imgur.com/0eooUNx.png`) que añade textura sin distraer.
+*   **Componentes Visuales:**
+    *   **Tarjetas:** Contenedores principales para la información con sombras suaves.
+    *   **Listas Estilizadas:** Listas con un ícono de flecha (`A4`) para mejorar la legibilidad.
+    *   **Acordeón:** En la página principal, para mostrar y ocultar los detalles de cada país.
+    *   **Gráficos:** Gráficos circulares tipo dona y tablas para la visualización de datos.
+    *   **Botones:** Enlaces con estilos de botón para la navegación.
+*   **Diseño Responsivo:** El diseño se adapta a diferentes tamaños de pantalla.
 
-3.  **`<section id="partners">` - Socios Estratégicos:**
-    - Rejilla (grid) responsiva con tres tarjetas informativas.
+### Características Implementadas
 
-4.  **`<section id="countries">` - Programa Multinacional (Acordeón Interactivo):**
-    - Rejilla de tarjetas de países, cada una funcionando como un acordeón (`<details>`).
-    - Toda la tarjeta (imagen y texto) es el área de clic para expandir/contraer.
-    - Imágenes correspondientes a cada país.
+*   **Página Principal (`index.html`):**
+    *   Sección de "héroe" con el título principal.
+    *   Sección de "Socios Estratégicos" con tarjetas para cada socio.
+    *   Sección "Programa Multinacional" con un acordeón de tarjetas para cada país, que enlaza a páginas de detalles.
+*   **Páginas de Detalles de Países (`country-details/`):**
+    *   Páginas individuales para cada país con información detallada del proyecto.
+    *   Uso de iconos y formato estructurado para presentar la información.
+    *   Botón para volver a la página principal.
+*   **Página de Detalles de Bosnia (`country-details/bosnia-herzegovina.html`):**
+    *   Contenido completamente actualizado según las especificaciones del "PROGRAMA AGROPOLI – BOSNIA".
+    *   Secciones claras con iconos temáticos.
+    *   Tabla para la distribución de hectáreas.
+    *   Gráfico circular tipo dona para visualizar el potencial de captura de CO₂ en la sección de Agroforestería.
 
-5.  **`<section id="finance">` y `<section id="profiles">` - Secciones de Texto:**
-    - Bloques informativos con un fondo oscuro semitransparente y texto blanco para máxima legibilidad.
-    - Se ha añadido separación adicional entre ellos para mejorar el flujo visual.
+---
 
-6.  **`<footer class="main-footer">` - Pie de Página:**
-    - Pie de página simple con el color primario de fondo.
+## Plan de Cambios Actual (Completado)
 
-## 4. Historial de Cambios y Puntos de Restauración
+**Objetivo:** Actualizar y refinar la página de detalles de Bosnia y Herzegovina.
 
-### Punto de Restauración: `punto01`
+**Pasos Realizados:**
 
-- **Descripción:** Este es el primer punto de restauración guardado. El diseño visual principal está consolidado y se considera estable.
-- **Estado de los archivos:** Se han creado copias de seguridad `index.html.punto01` y `style.css.punto01`.
-- **Cambios clave hasta este punto:**
-    - Se ha corregido el espaciado entre las secciones de países y las de financiación.
-    - Se ha unificado el estilo de los bloques de texto inferiores (`#finance` y `#profiles`), dándoles un fondo verde oscuro semitransparente y texto blanco para mejorar la legibilidad y el contraste.
-    - Se ha añadido un margen inferior a la sección de financiación para separarla visualmente de la siguiente.
-- **Para restaurar:** Si se solicita "vuelve a punto01", se deben restaurar los archivos desde sus respectivas copias de seguridad (`.punto01`).
+1.  **Reemplazo de Contenido:** Se actualizó todo el cuerpo del archivo `country-details/bosnia-herzegovina.html` con el nuevo texto proporcionado por el usuario, detallando el "PROGRAMA AGROPOLI – BOSNIA".
+2.  **Eliminación de Icono:** Se quitó el emoji de la bandera de la República Democrática del Congo del encabezado de la sección "2. ORIGEN DEL MODELO – RDC COMO CASO PILOTO" para mayor limpieza visual.
+3.  **Creación de Gráfico de Barras:** Se añadió un gráfico de barras en la sección "10. AGROFORESTERÍA" para visualizar el rango de captura de CO₂.
+4.  **Reemplazo por Gráfico Circular:** Atendiendo a una nueva solicitud, se sustituyó el gráfico de barras por un gráfico circular tipo dona, que representa el mismo rango de captura de CO₂ (600.000 a 900.000 toneladas) de una manera más visual y compacta, junto con su leyenda descriptiva.
+5.  **Actualización del Blueprint:** Se ha documentado todo el proceso en este archivo.

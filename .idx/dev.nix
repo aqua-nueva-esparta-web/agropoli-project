@@ -7,6 +7,7 @@
   packages = [
     pkgs.nodejs_20
     pkgs.python3
+    pkgs.lsof # Added to help manage processes
   ];
   # Sets environment variables in the workspace
   env = {};
@@ -37,8 +38,10 @@
       };
       # Runs when the workspace is (re)started
       onStart = {
-        # Example: start a background task to watch and re-build backend code
-        # watch-backend = "npm run watch-backend";
+        # Kill any process that might be lingering on port 8000
+        kill-lingering-process = "kill $(lsof -t -i:8000) || true";
+        # Start the web server
+        start-server = "python3 -m http.server 8000 --bind 0.0.0.0 &";
       };
     };
   };

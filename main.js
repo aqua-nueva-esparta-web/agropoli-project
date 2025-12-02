@@ -1,27 +1,21 @@
+document.addEventListener('DOMContentLoaded', function () {
+    const countryCards = document.querySelectorAll('.country-card');
 
-document.addEventListener('DOMContentLoaded', () => {
-    // Scroll effect for header
-    const header = document.querySelector('.main-header');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 20) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
-    });
-
-    // Accordion for country cards
-    const detailsElements = document.querySelectorAll('.countries-accordion details');
-
-    detailsElements.forEach(details => {
-        details.addEventListener('toggle', (event) => {
-            if (event.target.open) {
-                detailsElements.forEach(otherDetails => {
-                    if (otherDetails !== event.target) {
-                        otherDetails.open = false;
-                    }
-                });
+    // Función para manejar el despliegue en hover para pantallas grandes
+    const handleHover = (e) => {
+        if (window.innerWidth > 768) { // Solo activa el hover en pantallas de más de 768px (escritorio)
+            if (e.type === 'mouseenter') {
+                e.currentTarget.open = true;
+            } else if (e.type === 'mouseleave') {
+                e.currentTarget.open = false;
             }
-        });
+        }
+    };
+
+    countryCards.forEach(card => {
+        card.addEventListener('mouseenter', handleHover);
+        card.addEventListener('mouseleave', handleHover);
     });
+
+    // El comportamiento de clic nativo del <details> seguirá funcionando en móviles
 });
