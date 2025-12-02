@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Programa Agropoli - Bosnia</title>
+    <title>Proyecto de Desarrollo - Bosnia y Herzegovina</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
@@ -14,6 +14,8 @@
             --accent-color: #BC6C25;
             --chart-color-1: #606C38; 
             --chart-color-2: #DDA15E; 
+            --chart-color-3: #BF835F; 
+            --chart-color-4: #4F582C; 
             --border-color-light: #e9ecef;
         }
 
@@ -77,6 +79,71 @@
             font-weight: 400;
         }
 
+        .chart-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .donut-chart {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--chart-color-1) 0% 25%,
+                var(--chart-color-2) 25% 50%,
+                var(--chart-color-3) 50% 75%,
+                var(--chart-color-4) 75% 100%
+            );
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .donut-chart::before {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 60%;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .legend ul { list-style: none; padding: 0; margin: 0; }
+        .legend li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .legend li span {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+
+        .timeline-section h3 {
+            color: var(--primary-color);
+            font-size: 1.4rem; font-weight: 700; margin-top: 25px; margin-bottom: 10px; }
+
+        .timeline-bar {
+            height: 25px;
+            background-color: var(--border-color-light);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .timeline-progress {
+            height: 100%;
+            border-radius: 5px;
+        }
+        .phase1 .timeline-progress { width: 15%; background: var(--chart-color-1); }
+        .phase2 .timeline-progress { width: 40%; background: var(--chart-color-2); }
+        .phase3 .timeline-progress { width: 100%; background: var(--chart-color-4); }
+        
         .styled-list {
             list-style-type: none;
             padding-left: 0;
@@ -84,77 +151,6 @@
         }
         .styled-list li { margin-bottom: 15px; position: relative; padding-left: 30px; }
         .styled-list li::before { content: '\27A4'; color: var(--accent-color); font-weight: bold; position: absolute; left: 0; top: 2px; font-size: 1.1rem;}
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-        }
-        th, td {
-            padding: 12px 15px;
-            border: 1px solid var(--border-color-light);
-            text-align: left;
-        }
-        th {
-            background-color: var(--chart-color-1);
-            color: white;
-            font-weight: 600;
-        }
-        tr:nth-child(even) {
-            background-color: #f8f9fa;
-        }
-
-        .chart-section {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            margin-top: 30px;
-            padding: 20px;
-            background-color: #f8f9fa;
-            border-radius: 8px;
-        }
-
-        .donut-chart-agro {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            background: conic-gradient(var(--chart-color-1) 0% 67%, var(--chart-color-2) 67% 100%);
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .donut-chart-agro::before {
-            content: '';
-            position: absolute;
-            width: 60%;
-            height: 60%;
-            background: #f8f9fa;
-            border-radius: 50%;
-        }
-
-        .legend .chart-title {
-            text-align: center;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            margin-bottom: 15px;
-        }
-        .legend ul { list-style: none; padding: 0; margin: 0; }
-        .legend li {
-            display: flex;
-            align-items: center;
-            margin-bottom: 10px;
-            font-size: 1rem;
-        }
-        .legend li span {
-            width: 18px;
-            height: 18px;
-            border-radius: 4px;
-            margin-right: 10px;
-        }
 
         .back-link {
             display: inline-block;
@@ -175,7 +171,9 @@
         }
 
         @media (min-width: 768px) {
-            .detail-page-container { padding: 40px 50px; }
+            .detail-page-container {
+                padding: 40px 50px;
+            }
             .detail-page-container h1 { font-size: 3rem; }
             .section-header h2 { font-size: 2rem; }
             .chart-section {
@@ -187,316 +185,193 @@
         @media (min-width: 992px) {
             .detail-page-container h1 { font-size: 3.5rem; }
             .section-header h2 { font-size: 2.2rem; }
+            .detail-page-container p,
+            .detail-page-container li {
+                font-size: 1.1rem; /* Adjusted for better readability */
+            }
+            .legend li { font-size: 1.1rem; }
+            .timeline-section h3 { font-size: 1.6rem; }
+            .timeline-bar { height: 30px; }
         }
     </style>
 </head>
 <body>
     <div class="detail-page-container">
-        <h1>PROGRAMA AGROPOLI – BOSNIA</h1>
+        <h1>Posibles Desarrollos en Bosnia y Herzegovina</h1>
 
         <section>
             <div class="section-header">
                 <span class="icon">🌍</span>
-                <h2>1. INTRODUCCIÓN ESTRATÉGICA</h2>
+                <h2>1. Contexto y oportunidades</h2>
             </div>
-            <p>El Programa Agropoli de Bosnia representa la adaptación europea del modelo operativo ya desarrollado y lanzado en la República Democrática del Congo (RDC). La característica fundamental del Programa es la escala territorial: cada Agropolo está diseñado y dimensionado para 1.000.000 (un millón de hectáreas), independientemente de la fase de inicio.</p>
-            <p>Este valor es fijo, estructural y no modificable, porque define:</p>
-            <ul class="styled-list">
-                <li>Capacidad agrícola</li>
-                <li>Capacidad energética</li>
-                <li>la masa crítica para biocarbón y RDF</li>
-                <li>El área agroforestal</li>
-                <li>La economía de Scala</li>
-                <li>La replicabilidad del modelo</li>
-            </ul>
-            <p>Bosnia implementa dos Agropolis, por lo tanto 2.000.000 de hectáreas en total, con el inicio gradual de aldeas productivas.</p>
-        </section>
-
-        <section>
-            <div class="section-header">
-                <span class="icon"></span>
-                <h2>2. ORIGEN DEL MODELO – RDC COMO CASO PILOTO</h2>
-            </div>
-            <p>El Programa Agropoli nació de la primera solicitud en RDC, donde fue:</p>
-            <ul class="styled-list">
-                <li>aprobado a nivel institucional,</li>
-                <li>Financiado</li>
-                <li>lanzado operativamente.</li>
-            </ul>
-            <p>El modelo RDC ha demostrado que:</p>
-             <ul class="styled-list">
-                <li>un HUB central puede coordinar cientos de miles de hectáreas,</li>
-                <li>Las Aldeas Campeonas son unidades replicables,</li>
-                <li>El cáñamo genera biomasa e ingresos inmediatos,</li>
-                <li>La agroforestería genera una captura sostenible de carbono y cadenas de suministro locales,</li>
-                <li>El biochar es una tecnología de eliminación permanente altamente rentable,</li>
-                <li>el sistema MRV garantiza transparencia y validación de los créditos,</li>
-                <li>La integración energética es esencial.</li>
-            </ul>
-            <p>Bosnia hereda un sistema ya probado y lo adapta al contexto balcánico.</p>
+            <p>Bosnia y Herzegovina representa una zona con alto potencial de desarrollo en los sectores de energía, agricultura, silvicultura, descarbonización, infraestructura rural e integración industrial.</p>
+            <p>El país está inmerso en un proceso de alineamiento progresivo con las políticas europeas para los Balcanes Occidentales (por ejemplo, la Agenda Verde y los instrumentos de preadhesión IPA III), con la posibilidad de acceder a fondos dedicados a la transición energética, el desarrollo rural y el fortalecimiento de las capacidades administrativas.</p>
+            <p>En este contexto, una propuesta coordinada que integre energía, agricultura y descarbonización puede constituir una plataforma de desarrollo de alto impacto y fuerte visibilidad internacional.</p>
         </section>
 
         <section>
             <div class="section-header">
                 <span class="icon">🏗️</span>
-                <h2>3. ESTRUCTURA DE BOSNIA – 2 AGROPOLI EN 1.000.000 DE HECTÁREAS CADA UNA</h2>
+                <h2>2. La entrada de Capitalimprese en el contexto bosnio</h2>
             </div>
-            <p>Bosnia prevé:</p>
-            <ul class="styled-list">
-                <li><b>Agropolo 1</b>
-                    <ul>
-                        <li>Superficie planificada: 1.000.000 de hectáreas</li>
-                        <li>Fase inicial: 1 Aldea Operativa</li>
-                        <li>Objetivo: 5 aldeas en total</li>
-                    </ul>
-                </li>
-                <li><b>Agropolo 2</b>
-                    <ul>
-                        <li>Superficie planificada: 1.000.000 de hectáreas</li>
-                        <li>Fase inicial: 1 Aldea Operativa</li>
-                        <li>Objetivo: 5 aldeas en total</li>
-                    </ul>
-                </li>
-            </ul>
-            <p><b>Área nacional total involucrada:</b> 2.000.000 de hectáreas</p>
-        </section>
-
-        <section>
-            <div class="section-header">
-                <span class="icon">🚀</span>
-                <h2>4. FASE DE PUESTA EN MARCHA – 1 ALDEA PARA AGROPOLO</h2>
-            </div>
-            <p>La primera fase implica un arranque rápido y controlado:</p>
-            <ul class="styled-list">
-                <li>Agropolo 1 → 1 Núcleo + 1 Pueblo</li>
-                <li>Agropolo 2 → 1 centro + 1 pueblo</li>
-            </ul>
-            <p>Aunque solo se active 1 aldea, toda la planificación territorial, agronómica, energética e industrial se calibra en 1.000.000 de hectáreas para cada agropole. Esto permite:</p>
-            <ul class="styled-list">
-                <li>Análisis territorial exhaustivo,</li>
-                <li>planificación de infraestructuras,</li>
-                <li>preparación del suelo,</li>
-                <li>Primeros cultivos de cáñamo,</li>
-                <li>primeras plantas agroforestales,</li>
-                <li>mini-plantas de biochar,</li>
-                <li>Puesta en marcha de MRV,</li>
-                <li>Progresión a las 5 aldeas.</li>
-            </ul>
-        </section>
-
-        <section>
-            <div class="section-header">
-                <span class="icon">📈</span>
-                <h2>5. FASE DE EXPANSIÓN – HASTA 5 ALDEAS PARA AGROPOLO</h2>
-            </div>
-            <p>Cada Agropole evolucionará desde la configuración inicial (1 Aldea) hasta la estructura completa (5 Aldeas):</p>
-            <p><b>Estructura final para cada Agropole:</b></p>
-            <ul class="styled-list">
-                <li>1 HUB Central</li>
-                <li>5 Aldeas Campeonas</li>
-                <li>1.000.000 de hectáreas plenamente operativas</li>
-            </ul>
-            <p><b>Estructura final general:</b> 2 HUBs + 10 aldeas en 2.000.000 de hectáreas</p>
-        </section>
-
-        <section>
-            <div class="section-header">
-                <span class="icon">🗺️</span>
-                <h2>6. DISTRIBUCIÓN DE LAS 1.000.000 DE HECTÁREAS</h2>
-            </div>
-            <p>Cada Agropolo tiene una distribución interna de hectáreas como sigue:</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Componente</th>
-                        <th>Hectáreas</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Cáñamo industrial</td>
-                        <td>350.000 ha</td>
-                    </tr>
-                    <tr>
-                        <td>Agrosilvicultura</td>
-                        <td>300.000 ha</td>
-                    </tr>
-                    <tr>
-                        <td>Biomasa para biochar</td>
-                        <td>200.000 ha</td>
-                    </tr>
-                    <tr>
-                        <td>Comunidades y servicios rurales</td>
-                        <td>25.000 ha</td>
-                    </tr>
-                    <tr>
-                        <td>Infraestructura energética</td>
-                        <td>10.000 ha</td>
-                    </tr>
-                     <tr>
-                        <td>Reservas estratégicas</td>
-                        <td>115.000 ha</td>
-                    </tr>
-                    <tr>
-                        <td><b>Total</b></td>
-                        <td><b>1.000.000 ha</b></td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section>
-            <div class="section-header">
-                <span class="icon">🏢</span>
-                <h2>7. DESCRIPCIÓN DEL CENTRO CENTRAL (5 millones de USD)</h2>
-            </div>
-             <p>Cada HUB está instalado en el centro de las 1.000.000 de hectáreas y alberga:</p>
-            <ul class="styled-list">
-                <li>Centro de Formación</li>
-                <li>guardería</li>
-                <li>Logística y almacenamiento</li>
-                <li>Procesamiento agrícola</li>
-                <li>Planta de biocarbón de categoría superior</li>
-                <li>Centro de control MRV</li>
-                <li>Oficinas y laboratorios</li>
-                <li>micro-reactor SOLO™ Terra Innovatum (planificado)</li>
-                <li>Plantas fotovoltaicas y de biomasa</li>
-            </ul>
-        </section>
-
-        <section>
-            <div class="section-header">
-                <span class="icon">🏘️</span>
-                <h2>8. DESCRIPCIÓN DE LAS ALDEAS CAMPEONAS (8,9 millones de USD)</h2>
-            </div>
-            <p>Cada aldea gestiona porciones operativas del millón de hectáreas. Componentes principales:</p>
-            <ul class="styled-list">
-                <li>cáñamo</li>
-                <li>agrosilvicultura</li>
-                <li>Mini-Planta de Biochar</li>
-                <li>Micro-red</li>
-                <li>Servicios rurales</li>
-                <li>Agricultura mixta intensiva</li>
-                <li>Gestión comunitaria</li>
-            </ul>
-        </section>
-
-        <section>
-            <div class="section-header">
-                <span class="icon">🌱</span>
-                <h2>9. CÁÑAMO – CADENA PRINCIPAL DE SUMINISTRO EN 350.000 HECTÁREAS</h2>
-            </div>
-            <p><b>Producción:</b></p>
-            <ul class="styled-list">
-                <li>10–15 toneladas/ha/año</li>
-                <li>2 ciclos posibles</li>
-                <li>Fibra, semi, oli, biocompuestos</li>
-                <li>Biomasa para biochar</li>
-            </ul>
-            <p><b>Ventajas:</b></p>
-            <ul class="styled-list">
-                <li>Regenera suelos</li>
-                <li>reduce la química</li>
-                <li>Crear valor inmediato</li>
-                <li>Perfecto para el clima bosnio</li>
-            </ul>
-        </section>
-
-        <section>
-            <div class="section-header">
-                <span class="icon">🌳</span>
-                <h2>10. AGROFORESTERÍA – 300.000 HECTÁREAS</h2>
-            </div>
-            <p><b>Especies:</b> nogal, castaño, ciruela, cerezo, álamo, paulownia.</p>
-            <p><b>Incautación:</b> 2–3 toneladas de CO₂/ha/año → 600.000–900.000 toneladas de CO₂/año para Agropole.</p>
+            <p>Capitalimprese puede posicionarse como promotor institucional y coordinador de un programa integrado que combina:</p>
             <div class="chart-section">
-                <div class="donut-chart-agro"></div>
+                <div class="donut-chart"></div>
                 <div class="legend">
-                    <h4 class="chart-title">Captura Anual de CO₂ por Agropole</h4>
                     <ul>
-                        <li><span style="background:var(--chart-color-1)"></span>Potencial Mínimo (600.000 t)</li>
-                        <li><span style="background:var(--chart-color-2)"></span>Potencial Máximo Adicional (hasta 900.000 t)</li>
+                        <li><span style="background:var(--chart-color-1)"></span>Desarrollo agrícola y rural</li>
+                        <li><span style="background:var(--chart-color-2)"></span>Soluciones energéticas innovadoras</li>
+                        <li><span style="background:var(--chart-color-3)"></span>Herramientas de descarbonización</li>
+                        <li><span style="background:var(--chart-color-4)"></span>Proyectos industriales y de infraestructura</li>
                     </ul>
                 </div>
             </div>
+            <p style="margin-top: 30px;">El objetivo es proponer un modelo replicable que combine crecimiento económico, seguridad energética, valorización de los recursos locales y acceso a la financiación internacional.</p>
         </section>
-
-        <section>
-            <div class="section-header">
-                <span class="icon">🔥</span>
-                <h2>11. BIOCHAR – 200.000 HECTÁREAS PRODUCTIVAS</h2>
-            </div>
-            <p><b>Hecho:</b> Producción de biocarbón en fase final: 500.000 – 2.000.000 toneladas/año para Agropolo</p>
-            <p><b>CDR:</b> 1 tonelada de biocarbón → 2,7–3 toneladas de CO₂ eliminadas</p>
-            <p><b>Potencial total:</b> 1,3 – 6 millones de toneladas de CO₂/año por Agropolo</p>
-            <p>El biochar convierte a Bosnia en un líder europeo de la CDR.</p>
-        </section>
-
+        
         <section>
             <div class="section-header">
                 <span class="icon">⚛️</span>
-                <h2>12. SISTEMA ENERGÉTICO – TERRA INNOVATUM</h2>
+                <h2>3. Integración de tecnología nuclear – Terra Innovatum Global NV</h2>
             </div>
-            <p>Cada Agropolo incluye:</p>
+            <p>Como parte del componente energético, Capitalimprese puede introducir en el proyecto la tecnología de Terra Innovatum Global NV, empresa que cotiza en el Nasdaq y está especializada en el desarrollo de microreactores modulares y soluciones nucleares compactas de próxima generación.</p>
+            <p>La tecnología de microreactor modular y módulo nuclear compacto SOLO™ está diseñada para aplicaciones civiles, agrícolas e industriales y puede integrarse con redes eléctricas locales, microrredes dedicadas y distritos de producción.</p>
+            <p>Estas soluciones le permiten:</p>
             <ul class="styled-list">
-                <li>micro-reactor SOLO™</li>
-                <li>350–500 MW de energía fotovoltaica</li>
-                <li>Batería de 100–200 MWh</li>
-                <li>Biomasa local</li>
+                <li>Proporcionar energía estable y programable en zonas rurales;</li>
+                <li>abastecer de energía a los pueblos de Agropoli, a los centros de procesamiento agroalimentario y a las infraestructuras logísticas;</li>
+                <li>apoyar asentamientos industriales y actividades con mayor consumo energético;</li>
+                <li>Contribuir a la reducción de la dependencia energética y de las emisiones que alteran el clima.</li>
             </ul>
-             <p>Estabilidad 24/7 para:</p>
-              <ul class="styled-list">
-                <li>Biochar</li>
-                <li>Procesamiento agrícola</li>
-                <li>MRV</li>
-                <li>Aldeas</li>
-                <li>comunidad</li>
-            </ul>
+            <p>El uso de esta tecnología debe realizarse en pleno cumplimiento de las regulaciones locales y las normas internacionales de seguridad (OIEA).</p>
         </section>
 
         <section>
             <div class="section-header">
-                <span class="icon">📡</span>
-                <h2>13. MRV – MONITORIZACIÓN CERTIFICADA</h2>
+                <span class="icon">🌿</span>
+                <h2>4. Desarrollo Agrícola – Programa Agropoli</h2>
             </div>
-            <p>El MRV combina:</p>
+            <p>La aplicación del modelo Agropoli en Bosnia implica la creación de asentamientos agrícolas estructurados que integran producción, procesamiento y servicios de apoyo para las comunidades locales.</p>
+             <p>Los elementos clave del programa incluyen:</p>
             <ul class="styled-list">
-                <li>satélite</li>
-                <li>Montón</li>
-                <li>Multiespectral</li>
-                <li>modelado</li>
-                <li>Verificación del crecimiento</li>
-                <li>Estimación de biomasa</li>
-                <li>Certificación CDR</li>
+                <li>identificación de zonas rurales prioritarias;</li>
+                <li>desarrollo de cadenas agroalimentarias locales de alto valor añadido;</li>
+                <li>construcción de infraestructuras de almacenamiento, transformación y logística;</li>
+                <li>Capacitación técnica y apoyo organizativo a comunidades rurales;</li>
+                <li>Promoción del emprendimiento local, especialmente entre jóvenes y mujeres.</li>
+            </ul>
+            <p>Las Agropoli actúan como plataformas físicas y sociales para:</p>
+            <ul class="styled-list">
+                <li>mejorar la seguridad alimentaria;</li>
+                <li>reducir la pobreza rural;</li>
+                <li>generar empleo estable;</li>
+                <li>fomentar la permanencia de poblaciones en zonas internas.</li>
             </ul>
         </section>
 
         <section>
             <div class="section-header">
-                <span class="icon">💰</span>
-                <h2>14. INGRESOS – BASADOS EN 1.000.000 HA</h2>
+                <span class="icon">📉</span>
+                <h2>5. Módulo de descarbonización</h2>
             </div>
-            <p><b>Fase inicial (2 aldeas en total):</b> 150–250 millones de USD/año</p>
-            <p><b>Fase final (10 aldeas – 2 millones de hectáreas):</b> 600–900 millones de USD/año</p>
-            <p><b>CDR:</b> hasta 6–12 millones de toneladas de CO₂/ año en total (dos Agropolis)</p>
+            <p>Bosnia cuenta con grandes áreas forestales y agrícolas que pueden mejorarse mediante proyectos de cultivo de carbono, gestión forestal sostenible y restauración de ecosistemas.</p>
+            <p>Dentro del Programa de Bosnia, el Módulo de Descarbonización puede incluir:</p>
+            <ul class="styled-list">
+                <li>proyectos agrícolas destinados a aumentar las reservas de carbono del suelo;</li>
+                <li>programas de manejo forestal sustentable, con monitoreo de biomasa;</li>
+                <li>iniciativas inspiradas en los principios REDD+ adaptadas al contexto local;</li>
+                <li>definición de una línea base según la norma ISO 14064-2;</li>
+                <li>Desarrollo de un sistema MRV (Monitoreo, Reporte, Verificación) continuo.</li>
+            </ul>
+            <p>La energía estable y programable que proporcionan los microrreactores les permite soportar infraestructuras tecnológicas dedicadas a la medida y verificación, como:</p>
+             <ul class="styled-list">
+                <li>sensores ambientales permanentes;</li>
+                <li>sistemas de teledetección (LIDAR, satélites);</li>
+                <li>plataformas digitales para el procesamiento de datos;</li>
+                <li>centros locales para la gestión de información y presentación de informes de créditos de carbono.</li>
+            </ul>
         </section>
 
         <section>
             <div class="section-header">
+                <span class="icon">📊</span>
+                <h2>6. Líneas de desarrollo institucional</h2>
+            </div>
+            <p>El desarrollo del Programa de Bosnia se puede dividir en fases, con una progresión estructurada:</p>
+            <div class="timeline-section">
+                <div class="timeline">
+                    <div class="timeline-item phase1">
+                        <div class="timeline-label">Fase 1 – Análisis preliminar (~30 días)</div>
+                        <div class="timeline-bar"><div class="timeline-progress"></div></div>
+                    </div>
+                </div>
+                 <div class="timeline">
+                     <div class="timeline-item phase2">
+                        <div class="timeline-label">Fase 2 – Estructuración técnica (~60–90 días)</div>
+                        <div class="timeline-bar"><div class="timeline-progress"></div></div>
+                    </div>
+                </div>
+                 <div class="timeline">
+                     <div class="timeline-item phase3">
+                        <div class="timeline-label">Fase 3 – Implementación inicial (6-9 meses)</div>
+                        <div class="timeline-bar"><div class="timeline-progress"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top:25px;">
+                <h3>Fase 1 – Análisis preliminar:</h3>
+                <ul class="styled-list">
+                    <li>identificación de territorios adecuados para Agropoli, proyectos agrícolas y forestales;</li>
+                    <li>evaluación preliminar de sitios potenciales para microrreactores;</li>
+                    <li>Definición del alcance del proyecto con las autoridades nacionales competentes.</li>
+                </ul>
+                <h3>Fase 2 – Estructuración técnica:</h3>
+                <ul class="styled-list">
+                    <li>Diseño de Agropoli piloto en áreas seleccionadas;</li>
+                    <li>Configuración de la red energética local y de las microrredes;</li>
+                    <li>Definición de la línea base de carbono agrícola y del componente forestal;</li>
+                    <li>Análisis costo-beneficio e impactos socioeconómicos.</li>
+                </ul>
+                <h3>Fase 3 – Implementación:</h3>
+                <ul class="styled-list">
+                    <li>Lanzamiento operativo del proyecto piloto Agropoli;</li>
+                    <li>instalación de un primer microreactor (&lt;20 MW) en una zona rural seleccionada;</li>
+                    <li>activación del sistema MRV y lanzamiento de proyectos de descarbonización;</li>
+                    <li>Preparación de expedientes para fondos europeos y multilaterales.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+             <div class="section-header">
                 <span class="icon">✨</span>
-                <h2>15. CONCLUSIONES</h2>
+                <h2>7. Beneficios para Bosnia</h2>
             </div>
-            <p>La Bosnia implementa:</p>
+            <p>La implementación del Programa de Bosnia puede generar una serie de beneficios para el país, entre ellos:</p>
             <ul class="styled-list">
-                <li>2 Agropoli</li>
-                <li>1.000.000 de hectáreas cada una</li>
-                <li>1 Salida de Village → Etapa final de 5 Villages</li>
-                <li>CDR permanente</li>
-                <li>Energía nuclear compacta</li>
-                <li>Cadenas de suministro agrícolas europeas</li>
-                <li>un modelo ya probado y lanzado en la RDC</li>
+                <li>modernización de los sistemas agrícolas y de las cadenas de suministro agroalimentarias;</li>
+                <li>Introducción de soluciones energéticas avanzadas y estables;</li>
+                <li>desarrollo de infraestructura rural y servicios básicos;</li>
+                <li>atraer inversión extranjera y acceso a fondos dedicados a la transición verde;</li>
+                <li>reducción de las emisiones que alteran el clima y creación de créditos de carbono certificados;</li>
+                <li>Fortalecimiento de la cohesión social en los espacios internos;</li>
+                <li>Posicionar a Bosnia como país piloto en los Balcanes para tecnologías innovadoras y proyectos integrados.</li>
             </ul>
-            <p>Es uno de los proyectos más grandes de Europa.</p>
+        </section>
+
+        <section>
+             <div class="section-header">
+                <span class="icon">🏢</span>
+                <h2>8. Beneficios para las empresas de capital</h2>
+            </div>
+            <p>La participación de Capitalimprese en el Programa Bosnia permite:</p>
+            <ul class="styled-list">
+                <li>afirmar un papel de liderazgo institucional y de planificación en un contexto internacional estratégico;</li>
+                <li>coordinar la integración de la tecnología energética avanzada, el desarrollo agrícola y la descarbonización;</li>
+                <li>Introducir en el proyecto la colaboración con Terra Innovatum Global NV para el componente nuclear compacto;</li>
+                <li>Estructurar propuestas coordinadas para acceder a fondos europeos e instrumentos multilaterales (incluidos programas para los Balcanes Occidentales);</li>
+                <li>Desarrollar un modelo que pueda exportarse a otros países de la región y a otros contextos interesados en soluciones similares.</li>
+            </ul>
         </section>
         
         <a href="../index.html" class="back-link">Volver a la Vista General</a>

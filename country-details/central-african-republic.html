@@ -14,6 +14,9 @@
             --accent-color: #BC6C25;
             --chart-color-1: #606C38; 
             --chart-color-2: #DDA15E; 
+            --chart-color-3: #BF835F; 
+            --chart-color-4: #4F582C;
+            --chart-color-5: #a98467;
             --border-color-light: #e9ecef;
         }
 
@@ -102,17 +105,17 @@
             height: 220px;
             border-radius: 50%;
             background: conic-gradient(
-                from 0deg,
-                var(--chart-color-1) 0deg 234.36deg, /* 65.1% */
-                var(--chart-color-2) 234.36deg 360deg  /* 34.9% */
+                var(--chart-color-1) 0% 65.1%,
+                var(--chart-color-2) 65.1% 82%,
+                var(--chart-color-3) 82% 90.9%,
+                var(--chart-color-4) 90.9% 99.8%,
+                var(--chart-color-5) 99.8% 100%
             );
             position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 5px 25px rgba(96, 108, 56, 0.4);
         }
-        
         .donut-chart::before {
             content: '';
             position: absolute;
@@ -251,7 +254,10 @@
                 <div class="legend">
                     <ul>
                         <li><span style="background:var(--chart-color-1)"></span>Gobierno de la RCA (65.1%)</li>
-                        <li><span style="background:var(--chart-color-2)"></span>Inversores Privados (34.9%)</li>
+                        <li><span style="background:var(--chart-color-2)"></span>Granja A. Arioli (16.9%)</li>
+                        <li><span style="background:var(--chart-color-3)"></span>Remo D'Amico (8.9%)</li>
+                        <li><span style="background:var(--chart-color-4)"></span>Nizar El Atig (8.9%)</li>
+                        <li><span style="background:var(--chart-color-5)"></span>Areka Research (0.2%)</li>
                     </ul>
                 </div>
             </div>
